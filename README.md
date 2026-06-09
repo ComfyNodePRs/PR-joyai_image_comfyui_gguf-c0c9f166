@@ -35,7 +35,7 @@ cp -r JoyAI-Image/joyai_image_comfyui ./
 **Step 2: Install this GGUF companion package**
 
 ```bash
-cp -r JoyAI-Image/joyai_image_comfyui_gguf ./
+git clone https://github.com/feice-huang/joyai_image_comfyui_gguf.git
 rm -rf JoyAI-Image
 ```
 
@@ -60,14 +60,6 @@ GGUF quants are published at [`huangfeice/JoyAI-Image-Edit-Diffusers-GGUF`](http
 **Step 4: Restart ComfyUI**
 
 ComfyUI will discover both packages. The bf16 loaders appear under `loaders/joyai`, and the GGUF loaders appear next to them with the `(GGUF)` display-name suffix.
-
-#### 4. Using the Workflow
-
-1. Open ComfyUI.
-2. Drag `joyai-image-edit-workflow.json` (from the bf16 package) into the canvas, or Menu → Load.
-3. To switch a component to GGUF: replace the corresponding bf16 loader node with its GGUF counterpart (`Load JoyAI Diffusion Model (GGUF)` for the transformer, `Load JoyAI CLIP (GGUF)` for the text encoder), then wire its `JOY_MODEL` / `JOY_CLIP` output into the same `JoyAIImageEditPipeline` socket. Mixing is allowed — e.g. GGUF transformer + bf16 text encoder + bf16 VAE.
-4. Connect an input image (optional for text-to-image), set the prompt.
-5. Click **Run**.
 
 ### Node Reference
 
